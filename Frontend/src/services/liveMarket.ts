@@ -117,11 +117,13 @@ let status: LiveStatus = "disconnected";
 // --------------------------------------------------
 
 const getSocketUrl = (): string => {
-  const apiBase =
-    import.meta.env.VITE_API_BASE_URL ||
-    "http://localhost:5000/api";
+  const apiBase = import.meta.env.VITE_API_BASE_URL;
 
-  return new URL(apiBase).origin;
+  if (!apiBase) {
+    return window.location.origin;
+  }
+
+  return new URL(apiBase, window.location.origin).origin;
 };
 
 // --------------------------------------------------
