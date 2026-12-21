@@ -83,11 +83,6 @@ export function LoginPage() {
   }
 
   async function handleGoogleSuccess(credential: string | undefined) {
-    if (!acceptedTerms) {
-      setError(TERMS_REQUIRED_ERROR)
-      return
-    }
-
     if (!credential) {
       setError('Google did not return an ID token.')
       return
